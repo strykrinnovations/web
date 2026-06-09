@@ -1,0 +1,186 @@
+.joinPage {
+  padding-top: 5rem;
+}
+
+.header {
+  padding: 6rem 0;
+  background-color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h1 {
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.heroActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.whyJoinSection {
+  padding: 6rem 0;
+  background-color: var(--color-background);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.iconLarge {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cultureSection {
+  padding: 6rem 0;
+  background-color: var(--color-primary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cultureContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.cultureContent h2 {
+  margin-bottom: 1.5rem;
+  color: var(--color-matte-black);
+}
+
+.cultureText {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.cultureVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.cultureImage {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.rolesSection {
+  padding: 6rem 0;
+  background-color: var(--color-background);
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.roleCard {
+  background: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.roleCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-blue);
+}
+
+.roleIcon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.roleCard h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-matte-black);
+}
+
+.roleCard p {
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.applyLink {
+  color: var(--color-accent-blue);
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.applyLink:hover {
+  color: var(--color-accent-blue-hover);
+}
+
+.formSection {
+  padding: 6rem 0;
+  background-color: var(--color-primary);
+  border-top: 1px solid var(--color-border);
+}
+
+.formContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.iframeWrapper {
+  background: var(--color-background);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.ctaBanner {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-cyan));
+  color: white;
+}
+
+.ctaBanner h2 {
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .grid3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cultureContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .heroActions {
+    flex-direction: column;
+  }
+  .grid3 {
+    grid-template-columns: 1fr;
+  }
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+}

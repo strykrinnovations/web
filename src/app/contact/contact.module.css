@@ -1,0 +1,240 @@
+.contactPage {
+  padding-top: 5rem;
+}
+
+.header {
+  padding: 6rem 0;
+  background-color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h1 {
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.heroActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.contactCardsSection {
+  padding: 6rem 0;
+  background-color: var(--color-background);
+}
+
+.contactGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.supportCardPrimary {
+  background: linear-gradient(135deg, var(--color-accent-cyan-light), white);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  border: 1px solid var(--color-accent-blue);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-fast);
+}
+
+.supportCardPrimary:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  background-color: var(--color-accent-blue);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.supportCardPrimary h3 {
+  font-size: 1.25rem;
+  color: var(--color-matte-black);
+  margin-bottom: 1rem;
+}
+
+.emailLink {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-accent-blue);
+  transition: color var(--transition-fast);
+}
+
+.emailLink:hover {
+  color: var(--color-accent-blue-hover);
+}
+
+.infoCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.infoCard {
+  background: var(--color-primary);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: transform var(--transition-fast);
+}
+
+.infoCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.infoCard h4 {
+  margin-bottom: 0.5rem;
+  color: var(--color-matte-black);
+}
+
+.socialLinks {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.socialLinks a {
+  color: var(--color-accent-blue);
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.socialLinks a:hover {
+  color: var(--color-accent-blue-hover);
+}
+
+.formSection {
+  padding: 6rem 0;
+  background-color: var(--color-primary);
+}
+
+.formContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.iframeWrapper {
+  background: var(--color-background);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+.faqSection {
+  padding: 6rem 0;
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border);
+}
+
+.faqContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faqContainer h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.faqItem {
+  background: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.faqItem summary {
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  color: var(--color-matte-black);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary::after {
+  content: '+';
+  color: var(--color-accent-blue);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.faqItem[open] summary::after {
+  content: '-';
+}
+
+.faqItem p {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.ctaBanner {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-cyan));
+  color: white;
+}
+
+.ctaBanner h2 {
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .infoCardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .heroActions {
+    flex-direction: column;
+  }
+  .infoCardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
