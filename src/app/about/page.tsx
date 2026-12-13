@@ -1,5 +1,17 @@
 import styles from "./about.module.css";
 import Link from "next/link";
+import Image from "next/image";
+import type { Metadata } from "next";
+import TiltSurface from "@/components/TiltSurface";
+import { createPageMetadata } from "@/lib/seo";
+import ourStoryImage from "../../../public/images/our-story.jpg";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "About Us",
+  description:
+    "Learn about Strykr Innovations, a student-led AI and automation startup bridging futuristic ideas and real-world business solutions.",
+  path: "/about",
+});
 
 export default function About() {
   return (
@@ -15,7 +27,7 @@ export default function About() {
       </section>
 
       {/* Story Section */}
-      <section className={styles.story}>
+      <section className={styles.story} data-reveal="true">
         <div className={`container ${styles.storyContainer}`}>
           <div className={styles.storyContent}>
             <h2>Our Story</h2>
@@ -27,38 +39,41 @@ export default function About() {
             </p>
           </div>
           <div className={styles.storyVisual}>
-            <div className={styles.imagePlaceholder}>
-              <span>Team Collaboration Workspace</span>
-            </div>
+            <Image
+              src={ourStoryImage}
+              alt="Indian student innovators and developers collaborating in a modern tech workspace"
+              className={styles.storyImage}
+              priority={false}
+            />
           </div>
         </div>
       </section>
 
       {/* Values Section */}
-      <section className={styles.values}>
+      <section className={styles.values} data-reveal="true">
         <div className="container">
-          <div className="text-center" style={{ marginBottom: "3rem" }}>
+          <div className="text-center" style={{ marginBottom: "2.5rem" }}>
             <h2>Our Core Values</h2>
           </div>
           <div className={styles.valuesGrid}>
-            <div className="card">
+            <TiltSurface className="card" reveal>
               <h3>Innovation First</h3>
               <p>We push the boundaries of modern technology to build solutions that redefine industry standards.</p>
-            </div>
-            <div className="card">
+            </TiltSurface>
+            <TiltSurface className="card" reveal>
               <h3>Scalability</h3>
               <p>Our architecture is designed to grow with your business, supporting seamless transitions from startup to enterprise.</p>
-            </div>
-            <div className="card">
+            </TiltSurface>
+            <TiltSurface className="card" reveal>
               <h3>User-Centric</h3>
               <p>We prioritize intuitive design and smooth UI/UX in every platform we create.</p>
-            </div>
+            </TiltSurface>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className={styles.cta}>
+      <section className={styles.cta} data-reveal="true">
         <div className="container text-center">
           <h2>Join Our Journey</h2>
           <p style={{ maxWidth: "600px", margin: "0 auto 2rem" }}>

@@ -1,4 +1,13 @@
 import styles from "../../components/policy.module.css";
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Read the Privacy Policy for Strykr Innovations explaining how information is collected, used, stored, and safeguarded.",
+  path: "/privacy",
+});
 
 export default function PrivacyPolicy() {
   return (

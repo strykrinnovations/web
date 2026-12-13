@@ -1,4 +1,13 @@
 import styles from "../../components/policy.module.css";
+import type { Metadata } from "next";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Terms & Conditions",
+  description:
+    "Read the Terms & Conditions governing access to and use of Strykr Innovations website, services, and digital platforms.",
+  path: "/terms",
+});
 
 export default function TermsAndConditions() {
   return (

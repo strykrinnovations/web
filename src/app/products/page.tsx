@@ -1,27 +1,21 @@
 import styles from "./products.module.css";
-import Link from "next/link";
+import type { Metadata } from "next";
+import ProductsShowcase from "@/components/ProductsShowcase";
+import ProjectWaitlistForm from "@/components/ProjectWaitlistForm";
+import { getPublicProjects } from "@/lib/content";
+import { createPageMetadata } from "@/lib/seo";
 
-export default function Products() {
-  const products = [
-    {
-      name: "Strykr AI Assistant",
-      status: "In Development",
-      description: "A comprehensive business assistant capable of scheduling, email drafting, and data retrieval.",
-      features: ["Natural Language Processing", "Calendar Integration", "Automated Drafting"]
-    },
-    {
-      name: "DocuMind Chatbot",
-      status: "Coming Soon",
-      description: "Upload large PDFs or enterprise documents and instantly interact, summarize, and extract data.",
-      features: ["Instant Summarization", "Vector Search", "Secure Storage"]
-    },
-    {
-      name: "FlowSight Analytics",
-      status: "Planning Phase",
-      description: "Real-time visual dashboards powered by predictive analytics to forecast business trends.",
-      features: ["Predictive Modeling", "Custom Reports", "Real-Time Sync"]
-    }
-  ];
+export const revalidate = 60;
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Projects & Products",
+  description:
+    "Discover the next generation of SaaS platforms currently under development at Strykr Innovations, including Strykr AI Assistant, DocuMind Chatbot, and FlowSight Analytics.",
+  path: "/products",
+});
+
+export default async function Products() {
+  const { items: projects } = await getPublicProjects();
 
   return (
     <div className={styles.productsPage}>
@@ -36,39 +30,18 @@ export default function Products() {
 
       <section className={styles.productsSection}>
         <div className="container">
-          <div className={styles.productsList}>
-            {products.map((product, index) => (
-              <div key={index} className={styles.productCard}>
-                <div className={styles.productInfo}>
-                  <span className={styles.statusBadge}>{product.status}</span>
-                  <h2>{product.name}</h2>
-                  <p className={styles.description}>{product.description}</p>
-                  <ul className={styles.featureList}>
-                    {product.features.map((feature, i) => (
-                      <li key={i}>✓ {feature}</li>
-                    ))}
-                  </ul>
-                  <div className={styles.actions}>
-                    <button className="btn btn-primary" disabled>Join Waitlist</button>
-                    <Link href="/contact" className="btn btn-secondary">Learn More</Link>
-                  </div>
-                </div>
-                <div className={styles.productPreview}>
-                  <div className={styles.dashboardMockup}>
-                    <div className={styles.mockupHeader}>
-                      <span className={styles.dot}></span>
-                      <span className={styles.dot}></span>
-                      <span className={styles.dot}></span>
-                    </div>
-                    <div className={styles.mockupBody}>
-                      <div className={styles.mockupLine}></div>
-                      <div className={styles.mockupBlock}></div>
-                      <div className={styles.mockupLine} style={{ width: "60%" }}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <ProductsShowcase projects={projects} />
+
+          <div id="project-waitlist" className={styles.waitlistSection}>
+            <div className="text-center" style={{ marginBottom: "2rem" }}>
+              <h2>Join a Project Waitlist</h2>
+              <p>
+                Register your interest to receive early access updates for our upcoming and ongoing platforms.
+              </p>
+            </div>
+            <div style={{ maxWidth: "780px", margin: "0 auto" }}>
+              <ProjectWaitlistForm projects={projects} />
+            </div>
           </div>
         </div>
       </section>

@@ -1,9 +1,9 @@
 .contactPage {
-  padding-top: 5rem;
+  padding-top: 4.5rem;
 }
 
 .header {
-  padding: 6rem 0;
+  padding: 5.5rem 0 4.5rem;
   background-color: var(--color-primary);
   border-bottom: 1px solid var(--color-border);
 }
@@ -13,7 +13,7 @@
 }
 
 .subtitle {
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   max-width: 700px;
   margin: 0 auto;
 }
@@ -21,12 +21,13 @@
 .heroActions {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 2.25rem;
 }
 
 .contactCardsSection {
-  padding: 6rem 0;
+  padding: 5rem 0;
   background-color: var(--color-background);
 }
 
@@ -39,23 +40,28 @@
 }
 
 .supportCardPrimary {
-  background: linear-gradient(135deg, var(--color-accent-cyan-light), white);
+  background: linear-gradient(135deg, rgba(207, 250, 254, 0.65), rgba(255, 255, 255, 0.98));
   border-radius: var(--radius-xl);
-  padding: 2.5rem;
-  border: 1px solid var(--color-accent-blue);
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-fast);
+  padding: 2.25rem;
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  box-shadow: var(--shadow-card);
+  transition: transform 320ms var(--ease-out-expo),
+    box-shadow 320ms var(--ease-out-expo),
+    border-color 240ms ease;
 }
 
 .supportCardPrimary:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-accent-blue);
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
@@ -69,46 +75,51 @@
 }
 
 .supportCardPrimary h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--color-matte-black);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .emailLink {
-  font-size: 1.2rem;
+  display: inline-block;
+  font-size: 1.15rem;
   font-weight: 600;
-  color: var(--color-accent-blue);
+  color: var(--color-accent-blue-hover);
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
 }
 
 .emailLink:hover {
-  color: var(--color-accent-blue-hover);
+  color: var(--color-accent-blue);
 }
 
 .infoCardsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .infoCard {
-  background: var(--color-primary);
-  padding: 2rem;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 1.75rem 1.25rem;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
   text-align: center;
-  transition: transform var(--transition-fast);
+  transition: transform 300ms var(--ease-out-expo),
+    box-shadow 300ms var(--ease-out-expo),
+    border-color 240ms ease;
 }
 
 .infoCard:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(14, 165, 233, 0.34);
 }
 
 .icon {
   font-size: 2rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   display: inline-block;
 }
 
@@ -117,24 +128,39 @@
   color: var(--color-matte-black);
 }
 
+.cardLink {
+  color: var(--color-accent-blue-hover);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+}
+
 .socialLinks {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
 .socialLinks a {
-  color: var(--color-accent-blue);
+  color: var(--color-accent-blue-hover);
   font-weight: 500;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
   transition: color var(--transition-fast);
 }
 
 .socialLinks a:hover {
-  color: var(--color-accent-blue-hover);
+  color: var(--color-accent-blue);
+  text-decoration: underline;
 }
 
 .formSection {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
   background-color: var(--color-primary);
 }
 
@@ -143,16 +169,46 @@
   margin: 0 auto;
 }
 
+.formContainer h2 {
+  margin-bottom: 0.75rem;
+}
+
 .iframeWrapper {
   background: var(--color-background);
   border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-md);
+  margin-top: 1rem;
+}
+
+.googleFormAccordion {
+  margin-top: 2rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+}
+
+.googleFormAccordion summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-matte-black);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formIframe {
+  display: block;
+  width: 100%;
+  height: 800px;
+  border: 0;
 }
 
 .faqSection {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
   background-color: var(--color-background);
   border-top: 1px solid var(--color-border);
 }
@@ -164,7 +220,7 @@
 
 .faqContainer h2 {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .faqList {
@@ -177,19 +233,25 @@
   background: var(--color-primary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
   box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faqItem:hover {
+  border-color: rgba(14, 165, 233, 0.4);
 }
 
 .faqItem summary {
   font-weight: 600;
   cursor: pointer;
-  outline: none;
   color: var(--color-matte-black);
   list-style: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  min-height: 36px;
 }
 
 .faqItem summary::-webkit-details-marker {
@@ -197,14 +259,15 @@
 }
 
 .faqItem summary::after {
-  content: '+';
+  content: "+";
   color: var(--color-accent-blue);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .faqItem[open] summary::after {
-  content: '-';
+  content: "−";
 }
 
 .faqItem p {
@@ -215,7 +278,7 @@
 }
 
 .ctaBanner {
-  padding: 6rem 0;
+  padding: 5rem 0;
   background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-cyan));
   color: white;
 }
@@ -230,11 +293,35 @@
   }
 }
 
+@media (max-width: 768px) {
+  .header,
+  .contactCardsSection,
+  .formSection,
+  .faqSection,
+  .ctaBanner {
+    padding: 3.5rem 0;
+  }
+
+  .formIframe {
+    height: 680px;
+  }
+}
+
 @media (max-width: 576px) {
   .heroActions {
     flex-direction: column;
+    align-items: stretch;
   }
+
+  .supportCardPrimary {
+    padding: 1.5rem;
+  }
+
   .infoCardsGrid {
     grid-template-columns: 1fr;
+  }
+
+  .formIframe {
+    height: 620px;
   }
 }

@@ -1,26 +1,20 @@
 import styles from "./careers.module.css";
+import type { Metadata } from "next";
+import CareersBoard from "@/components/CareersBoard";
+import { getPublicOpportunities } from "@/lib/content";
+import { createPageMetadata } from "@/lib/seo";
 
-export default function Careers() {
-  const openings = [
-    {
-      title: "Frontend Developer Intern",
-      type: "Internship",
-      location: "Remote",
-      description: "Work with Next.js and React to build beautiful, responsive user interfaces for our upcoming SaaS products."
-    },
-    {
-      title: "AI Engineer Intern",
-      type: "Internship",
-      location: "Hybrid / Remote",
-      description: "Help develop and train local machine learning models and integrate LLM APIs into our automation pipelines."
-    },
-    {
-      title: "Product Design Intern",
-      type: "Internship",
-      location: "Remote",
-      description: "Create stunning UI/UX designs, wireframes, and prototypes for our suite of AI tools."
-    }
-  ];
+export const revalidate = 60;
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Careers",
+  description:
+    "Explore internship, full-time, part-time, and freelance opportunities at Strykr Innovations, a student-led AI and automation startup.",
+  path: "/careers",
+});
+
+export default async function Careers() {
+  const { items: opportunities } = await getPublicOpportunities();
 
   return (
     <div className={styles.careersPage}>
@@ -43,7 +37,7 @@ export default function Careers() {
             <ul className={styles.benefitsList}>
               <li>✓ Flexible Remote Work</li>
               <li>✓ Hands-on AI Experience</li>
-              <li>✓ Mentorship & Growth</li>
+              <li>✓ Mentorship &amp; Growth</li>
               <li>✓ Collaborative Environment</li>
             </ul>
           </div>
@@ -57,20 +51,8 @@ export default function Careers() {
 
       <section className={styles.openings}>
         <div className="container">
-          <h2 className="text-center" style={{ marginBottom: "3rem" }}>Open Positions</h2>
-          <div className={styles.jobList}>
-            {openings.map((job, index) => (
-              <div key={index} className={styles.jobCard}>
-                <div className={styles.jobHeader}>
-                  <h3>{job.title}</h3>
-                  <span className={styles.badge}>{job.type}</span>
-                </div>
-                <p className={styles.location}>📍 {job.location}</p>
-                <p className={styles.description}>{job.description}</p>
-                <button className="btn btn-primary" disabled>Apply Now (Coming Soon)</button>
-              </div>
-            ))}
-          </div>
+          <h2 className="text-center" style={{ marginBottom: "2rem" }}>Open Positions</h2>
+          <CareersBoard opportunities={opportunities} />
         </div>
       </section>
     </div>

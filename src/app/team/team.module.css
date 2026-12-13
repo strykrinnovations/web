@@ -1,9 +1,9 @@
 .teamPage {
-  padding-top: 5rem;
+  padding-top: 4.5rem;
 }
 
 .header {
-  padding: 6rem 0;
+  padding: 5.5rem 0 4.5rem;
   background-color: var(--color-primary);
   border-bottom: 1px solid var(--color-border);
 }
@@ -13,59 +13,63 @@
 }
 
 .subtitle {
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   max-width: 700px;
   margin: 0 auto;
 }
 
 .teamSection {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .memberCard {
-  background: var(--color-primary);
-  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xl);
-  padding: 3rem 2rem;
+  padding: 2.5rem 1.75rem;
   text-align: center;
-  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-card);
+  transition: transform 360ms var(--ease-out-expo),
+    box-shadow 360ms var(--ease-out-expo),
+    border-color 260ms ease;
 }
 
 .memberCard:hover {
-  transform: translateY(-10px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(14, 165, 233, 0.34);
 }
 
 .avatarPlaceholder {
-  width: 120px;
-  height: 120px;
+  width: 108px;
+  height: 108px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-cyan));
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.25rem;
   box-shadow: var(--shadow-md);
 }
 
 .memberCard h3 {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   color: var(--color-matte-black);
 }
 
 .role {
-  color: var(--color-accent-blue);
+  color: var(--color-accent-blue-hover);
   font-weight: 500;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .socials {
@@ -75,6 +79,9 @@
 }
 
 .socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   font-size: 0.9rem;
   color: var(--color-text-muted);
   transition: color var(--transition-fast);
@@ -90,8 +97,20 @@
   }
 }
 
+@media (max-width: 768px) {
+  .header,
+  .teamSection {
+    padding: 3.5rem 0;
+  }
+}
+
 @media (max-width: 576px) {
   .grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .memberCard {
+    padding: 2rem 1.5rem;
   }
 }

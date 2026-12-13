@@ -1,4 +1,14 @@
 import styles from "./team.module.css";
+import type { Metadata } from "next";
+import TiltSurface from "@/components/TiltSurface";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Team",
+  description:
+    "Meet the team behind Strykr Innovations—a diverse group of students and professionals shaping the future of AI.",
+  path: "/team",
+});
 
 export default function Team() {
   const team = [
@@ -7,7 +17,7 @@ export default function Team() {
     { name: "Alex Johnson", role: "Lead AI Engineer", initials: "AJ" },
     { name: "Sarah Williams", role: "Product Designer", initials: "SW" },
     { name: "Mike Brown", role: "Full Stack Developer", initials: "MB" },
-    { name: "Emily Davis", role: "Marketing Director", initials: "ED" }
+    { name: "Emily Davis", role: "Marketing Director", initials: "ED" },
   ];
 
   return (
@@ -21,12 +31,12 @@ export default function Team() {
         </div>
       </section>
 
-      <section className={styles.teamSection}>
+      <section className={styles.teamSection} data-reveal="true">
         <div className="container">
           <div className={styles.grid}>
             {team.map((member, index) => (
-              <div key={index} className={styles.memberCard}>
-                <div className={styles.avatarPlaceholder}>
+              <TiltSurface key={index} className={styles.memberCard} reveal>
+                <div className={styles.avatarPlaceholder} aria-hidden="true">
                   {member.initials}
                 </div>
                 <h3>{member.name}</h3>
@@ -35,7 +45,7 @@ export default function Team() {
                   <a href="#">LinkedIn</a>
                   <a href="#">Twitter</a>
                 </div>
-              </div>
+              </TiltSurface>
             ))}
           </div>
         </div>

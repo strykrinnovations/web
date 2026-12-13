@@ -1,9 +1,9 @@
 .aboutPage {
-  padding-top: 5rem;
+  padding-top: 4.5rem;
 }
 
 .header {
-  padding: 6rem 0;
+  padding: 5.5rem 0 4.5rem;
   background-color: var(--color-primary);
   border-bottom: 1px solid var(--color-border);
 }
@@ -13,29 +13,29 @@
 }
 
 .subtitle {
-  font-size: 1.25rem;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
   max-width: 700px;
   margin: 0 auto;
 }
 
 .story {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
 }
 
 .storyContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  gap: 3.5rem;
   align-items: center;
 }
 
 .storyContent h2 {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   color: var(--color-matte-black);
 }
 
 .storyContent p {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .storyVisual {
@@ -43,21 +43,18 @@
   justify-content: center;
 }
 
-.imagePlaceholder {
+.storyImage {
   width: 100%;
-  height: 400px;
-  background: var(--color-light-silver);
+  height: auto;
+  aspect-ratio: 1072 / 590;
+  object-fit: cover;
   border-radius: var(--radius-2xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
-  font-weight: 600;
-  border: 1px dashed var(--color-text-muted);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-hairline);
 }
 
 .values {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
   background-color: var(--color-primary);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -70,19 +67,35 @@
 }
 
 .valuesGrid h3 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   color: var(--color-accent-blue);
 }
 
 .cta {
-  padding: 6rem 0;
+  padding: 5.5rem 0;
+}
+
+@media (max-width: 992px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
+  .header,
+  .story,
+  .values,
+  .cta {
+    padding: 3.5rem 0;
+  }
+
   .storyContainer {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
+
   .valuesGrid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 }

@@ -1,0 +1,137 @@
+.eventsPage {
+  padding-top: 4.5rem;
+}
+
+.header {
+  padding: 5.5rem 0 4.5rem;
+  background-color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header h1 {
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.eventsSection {
+  padding: 5.5rem 0;
+}
+
+.emptyCard {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--color-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.emptyCard h2 {
+  margin-bottom: 1rem;
+  color: var(--color-matte-black);
+}
+
+.emptyCard p {
+  margin-bottom: 2rem;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.eventCard {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 360ms var(--ease-out-expo),
+    box-shadow 360ms var(--ease-out-expo),
+    border-color 260ms ease;
+}
+
+.eventCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(14, 165, 233, 0.34);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.typeBadge {
+  background-color: var(--color-accent-cyan-light);
+  color: var(--color-accent-blue-hover);
+  padding: 0.3rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.dateText {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.eventCard h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-matte-black);
+}
+
+.location {
+  font-size: 0.92rem;
+  margin-bottom: 1rem;
+}
+
+.description {
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+@media (max-width: 768px) {
+  .header,
+  .eventsSection {
+    padding: 3.5rem 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .emptyCard,
+  .eventCard {
+    padding: 1.5rem;
+  }
+
+  .emptyActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
